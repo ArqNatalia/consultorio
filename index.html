@@ -73,6 +73,19 @@ body.open #view{display:block}
 .foot{margin-top:14px;font-size:11.5px;color:rgba(255,255,255,.45);animation:up .7s .4s ease both}
 .foot button{background:none;border:0;color:rgba(255,255,255,.55);text-decoration:underline;text-underline-offset:3px;font:inherit;cursor:pointer;padding:8px}
 .foot:empty{display:none}
+
+/* mezcla con la opción 3 (28 nov, opción B elegida): mancha lila-aguamarina detrás de los perros, saludo bajo el título, botón lila-aguamarina, caja compacta */
+.blob{position:absolute;left:50%;top:12%;width:min(78%,320px);aspect-ratio:1.2;transform:translateX(-50%);border-radius:48% 52% 45% 55%/55% 45% 55% 45%;background:linear-gradient(140deg,#cbb8f7,#94e6d2);opacity:.9;z-index:0;animation:blob 9s ease-in-out infinite alternate}
+@keyframes blob{to{border-radius:55% 45% 52% 48%/45% 55% 45% 55%}}
+.dogs::before{display:none}
+.hdate{font-size:13px;color:var(--muted);margin-top:4px;animation:up .7s .1s ease both}
+.hdate:empty{display:none}
+.panel{width:auto;min-width:230px;max-width:300px;border-radius:28px;padding:16px 26px}
+.fp{background:linear-gradient(140deg,#cbb8f7,#94e6d2);color:#16131f;box-shadow:0 0 0 7px rgba(203,184,247,.16),0 14px 34px -8px rgba(0,0,0,.6)}
+.fpw::before,.fpw::after{border-color:rgba(203,184,247,.5)}
+.lbl{color:#94e6d2}
+.names i{color:#cbb8f7}
+.spin{border-top-color:#94e6d2}
 @media (prefers-reduced-motion:reduce){*,*::before,*::after{animation:none!important}}
 @media (max-height:620px){.dogs{max-height:190px}h1{font-size:25px}.fp{width:78px;height:78px}.fp svg{width:40px;height:40px}}
 </style>
@@ -83,7 +96,8 @@ body.open #view{display:block}
   <div class="bg" aria-hidden="true"><div class="bgimg"></div><div class="tint"></div></div>
   <div class="lbl">Consultorio</div>
   <h1 id="title">Bendiciones</h1>
-  <div class="dogs" aria-hidden="true"><img class="m" src="img/mateo.webp" alt=""><img class="r" src="img/rolo.webp" alt=""></div>
+  <div class="hdate" id="hdate"></div>
+  <div class="dogs" aria-hidden="true"><div class="blob"></div><img class="m" src="img/mateo.webp" alt=""><img class="r" src="img/rolo.webp" alt=""></div>
   <div class="names">Rolo<i>·</i>Mateo</div>
   <section class="panel glass">
     <p class="greet" id="greet"></p>
@@ -252,11 +266,10 @@ function resetDevice(){
     if(c) say("Este celular ya estaba configurado. Si continúas, se reemplaza la configuración anterior.");
   }else if(c){
     $("fp").onclick=unlock;
-    const h=new Date().getHours();
-    $("greet").textContent=h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches";
-    try{const t=new Date().toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});$("date").textContent=t.charAt(0).toUpperCase()+t.slice(1);}catch(e){}
-    $("sub").outerHTML='<span class="priv" id="sub"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2a5 5 0 0 0-5 5v3H6a2 2 0 0 0-2 2v8a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2v-8a2 2 0 0 0-2-2h-1V7a5 5 0 0 0-5-5zm-3 8V7a3 3 0 0 1 6 0v3z"/></svg>App privada · solo la familia</span>';
-    $("fplabel").textContent="Toca la huella para entrar";
+    const h=new Date().getHours();let dt="";
+    try{const t=new Date().toLocaleDateString("es-CO",{weekday:"long",day:"numeric",month:"long"});dt=" · "+t;}catch(e){}
+    $("hdate").textContent=(h<12?"Buenos días":h<19?"Buenas tardes":"Buenas noches")+dt;
+    $("fplabel").textContent="Toca el círculo para abrir";
     $("foot").innerHTML=(c.mode==="basico"?"Modo básico · ":"")+'<button type="button" id="reset">Configurar de nuevo</button>';
     $("reset").onclick=resetDevice;
   }else{
